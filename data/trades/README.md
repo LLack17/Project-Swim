@@ -42,3 +42,23 @@ These files are the official record of the track record; IBKR statements are the
 | date_closed | Date sold or expired |
 | result | Premium recovered / payoff in USD, and one line on whether the hedge did its job |
 | notes | Anything else |
+
+## income_log.csv (dividends and interest credited to the portfolio)
+
+| Column | Meaning |
+|---|---|
+| date | Date credited (YYYY-MM-DD) |
+| ticker | Paying holding, or CASH for interest |
+| type | DIVIDEND, INTEREST or WITHHOLDING (negative) |
+| amount | USD credited (negative for withholding or fees) |
+| notes | Anything unusual |
+
+The rebalance sheet adds this file to book cash, so income is swept into VTI at the next monthly rebalance
+(IPS: dividends reinvested at the rebalance, DRIP off). **Do not log** the paper-account interest that accrued
+before launch (about $932, part of the excluded $4,372 on the day-0 record) when IBKR credits it.
+
+## Staged-buy reasons in trade_log.csv
+
+`scripts/rebalance/rebalance_sheet.py` counts a holding's stages from its buys with reason `launch`, `first half`,
+`second half`, `dip slot` or `deadline`. Use exactly these words for staged buys; use `rebalance` for band trades
+and VTI moves.
