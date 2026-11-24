@@ -90,8 +90,21 @@ def test_band_sells_overweight_bonds():
 def test_dip_slot_single_and_double_hit():
     res = run("2026-12-01", prices={**PRICES, "EHC": 118.0})
     assert ("BUY", "EHC") in orders(res) and all_pass(res)
-    res2 = run("2026-12-01", prices={**PRICES, "EHC": 118.0, "CL": 86.0})
-    assert ("BUY", "EHC") not in orders(res2) and ("BUY", "CL") not in orders(res2) and res2["notes"]
+    ehc = [r for r in res["rows"] if r["ticker"] == "EHC"][0]
+    assert abs(ehc["usd"] / res["value_now"] - 0.0805) < 0.001          # full 8.05% at once (2026-11-23)
+
+
+def test_both_dip_names_hit_buys_the_deeper_discount():
+    # EHC 1.7% below 120, CL 4.6% below 87: CL takes the slot (decision 2026-11-23)
+    res = run("2026-12-01", prices={**PRICES, "EHC": 118.0, "CL": 83.0})
+    o = orders(res)
+    assert ("BUY", "CL") in o and ("BUY", "EHC") not in o and all_pass(res)
+    # reversed: EHC 10% below, CL 1.1% below
+    res2 = run("2026-12-01", prices={**PRICES, "EHC": 108.0, "CL": 86.0})
+    assert ("BUY", "EHC") in orders(res2) and ("BUY", "CL") not in orders(res2)
+    # exact tie (both 5% below): first listed, EHC
+    res3 = run("2026-12-01", prices={**PRICES, "EHC": 114.0, "CL": 82.65})
+    assert ("BUY", "EHC") in orders(res3) and ("BUY", "CL") not in orders(res3)
 
 
 def row(date, t, act, n, px, reason):

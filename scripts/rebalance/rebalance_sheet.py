@@ -18,7 +18,9 @@
 #     INGR: only on --ingr-guidance-pass (Feb 2027: 2027 adjusted EPS guided at $10+); no deadline buy.
 #     CPRT first half: only on --copart-pass (fiscal Q1 2027 checkpoint, report on 2026-12-01).
 #     A second half is never bought at the same rebalance as its first half.
-#   Dip slot (2026-11-08): EHC at or below 120 or CL at or below 87; the first to get there takes the slot.
+#   Dip slot (2026-11-08): EHC at or below 120 or CL at or below 87; the first to get there takes the slot, bought
+#   at its full 8.05% at once (2026-11-23). If both are at or below their prices at the same rebalance, the one
+#   furthest below its price (largest % discount) takes it; an exact tie goes to the first listed, EHC (2026-11-23).
 #   Rebalance (IPS): trade a holding back to its target only if it is 1+ point off. Staged buys go to their new
 #   target regardless. VTI takes the remainder (it funds the buys and absorbs dividends), planned as if every order
 #   fills at its limit so cash cannot go below zero; VTI buys under $1,000
@@ -36,8 +38,8 @@ STOCK_TARGET = 0.5225
 BOND_TARGET, MF_TARGET = 0.4275, 0.05
 CAP_STOCK, CAP_SECTOR, MAX_PER_SECTOR = 0.12, 0.20, 2
 REBAL_BAND = 0.01                     # 1 point
-MIN_VTI_TRADE = 1_000
-CASH_BUFFER = 300                     # left in cash for commissions
+MIN_VTI_TRADE = 1_000                 # VTI sweeps below this wait as cash; VTI sales are never skipped (2026-11-23)
+CASH_BUFFER = 300                     # kept in portfolio cash for commissions (decision 2026-11-23)
 DEADLINE = dt.date(2027, 5, 12)
 STAGED_REASONS = ("launch", "first half", "second half", "dip slot", "deadline")
 
@@ -197,8 +199,11 @@ def plan_stages(today, prices, stages, args, shares=None, exited=()):
             dip = (hits[0], 0.0, 1.0, f"dip slot: {hits[0]} at ${prices[hits[0]]:,.2f}, at or below "
                                       f"${DIP_SLOT[hits[0]][2]:,.2f}")
         elif len(hits) > 1:
-            notes.append("Both dip-slot names are at or below their prices on the same day: the rule says 'first to "
-                         "get there', which is undefined here. No dip buy until Landon decides.")
+            disc = {t: round(1 - prices[t] / DIP_SLOT[t][2], 6) for t in hits}        # rounded so ties are exact
+            pick = max(hits, key=lambda t: disc[t])                       # max keeps the first listed on a tie
+            dip = (pick, 0.0, 1.0, f"dip slot: {pick} at ${prices[pick]:,.2f}, {disc[pick]:.1%} below "
+                                   f"${DIP_SLOT[pick][2]:,.2f}; deepest discount of "
+                                   + ", ".join(f"{t} {disc[t]:.1%}" for t in hits) + " (decision 2026-11-23)")
     return out, dip, notes
 
 
