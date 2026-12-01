@@ -62,3 +62,5 @@ before launch (about $932, part of the excluded $4,372 on the day-0 record) when
 `scripts/rebalance/rebalance_sheet.py` counts a holding's stages from its buys with reason `launch`, `first half`,
 `second half`, `dip slot` or `deadline`. Use exactly these words for staged buys; use `rebalance` for band trades
 and VTI moves.
+
+**Checked 2026-11-30:** IBKR Settings → Trading → Dividend Election shows "Stock Defaults: Receive Cash, Mutual Fund Defaults: Receive Cash" (DRIP off, as the IPS requires). Screenshot kept by Landon.

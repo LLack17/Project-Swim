@@ -7,3 +7,6 @@ date,time_et,account,ticker,action,shares,order_type,limit_price,fill_price,comm
 2026-11-12,09:50,DUT162870,MA,BUY,45,LMT,665.25,663.45,1.00,29856.25,661.95,0.23,launch,IPS 4; decision 2026-11-11,
 2026-11-12,09:53,DUT162870,VTI,BUY,882,LMT,374.82,373.00,4.41,328990.41,372.96,0.01,launch (holding for unbought stock money),IPS 4; decision 2026-11-11,"sized excluding INGR's 40,171.68 (still working)"
 2026-11-12,10:20,DUT162870,INGR,BUY,432,LMT,93.45,93.134,2.16,40236.05,92.99,0.15,launch,IPS 4; decision 2026-11-11,avg price of possibly several partial fills; exact fill time to confirm from IBKR (time shown = when seen filled)
+2026-12-01,10:07,DUT162870,VTI,SELL,219,LMT,361.15,363.3,,79562.70,362.96,-0.09,rebalance,IPS 4; rebalance sheet 2026-12-01,commission pending (IBKR statement); amount = gross proceeds until then
+2026-12-01,10:08,DUT162870,EOG,BUY,258,LMT,154.26,154.13,,39765.54,153.49,0.42,second half,IPS 4; decision 2026-11-18 (second-half rule),commission pending; amount excl. commission until then; buy line 154.75
+2026-12-01,10:09,DUT162870,ITW,BUY,143,LMT,283.98,283.68,,40566.24,282.57,0.39,second half,IPS 4; decision 2026-11-18 (second-half rule),commission pending; amount excl. commission until then; buy line 291.97
