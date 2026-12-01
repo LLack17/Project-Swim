@@ -1,0 +1,4 @@
+order,side,ticker,shares,ref_price,usd,limit,reason
+1,SELL,VTI,219,362.96,79488.24,361.15,remainder: sold to fund this month's buys
+2,BUY,EOG,258,153.49,39601.71,154.26,second half: price $153.49 at or below buy line $154.75
+3,BUY,ITW,143,282.57,40407.51,283.98,second half: price $282.57 at or below buy line $291.97
