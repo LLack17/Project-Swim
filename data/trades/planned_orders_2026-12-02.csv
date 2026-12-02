@@ -1,0 +1,3 @@
+order,side,ticker,shares,ref_price,usd,limit,reason
+1,SELL,VTI,80,365.28,29222.40,363.46,remainder: sold to fund this month's buys
+2,BUY,CPRT,991,29.98,29710.18,30.12,first half: checkpoint passed (--copart-pass)
